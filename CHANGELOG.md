@@ -12,6 +12,36 @@ Each section has the changes that matter to whoever runs Umbral, in this order a
 needed: Added, Changed, Fixed, Security, then Upgrade when an upgrade needs more than pulling the
 new image.
 
+## 0.14.0 - 2026-11-29
+
+### Changed
+
+- The Aspire hosting package, `CosmicChimps.Aspire.Hosting.Umbral`, and the Aspire
+  sample now use Aspire 17.0.0. `WithDataVolume` and `WithDataBindMount` now refuse a
+  second, different mount at `/data` (another volume or folder, or the other method)
+  with a message that names both calls, where Aspire alone would have mounted both.
+- The OpenID Connect guide names Forgejo's fix for the bug that let an account make an address it
+  never confirmed its primary one and have Forgejo send it as verified: Forgejo 15.0.12 and 17.0.2
+  (2026-11-18, security advisory #63). A Forgejo you run can be set to **Trusted** on 15.0.12 or a
+  later v15, or on 17.0.2 or later, with registration closed or confirming addresses, and once no
+  account's primary address is unconfirmed: upgrading does not undo one made before. The guide
+  says where to check. On any other version, v16 included, keep it **Not trusted**. Keep Codeberg
+  **Not trusted**.
+
+### Fixed
+
+- An idle instance holds about 2 MiB less memory again. Since 0.12.0, every start ran the
+  declaration step even with no `UMBRAL__DECLARATION` set and nothing declared, and preparing it
+  left memory in use for as long as the instance ran. A start with nothing to declare now skips it.
+
+### Upgrade
+
+- An AppHost that uses `CosmicChimps.Aspire.Hosting.Umbral` from this release on needs
+  Aspire 17: the AppHost project uses `Microsoft.NET.Sdk` with the
+  `Aspire.Hosting.AppHost` 17 package (the `Aspire.AppHost.Sdk` project SDK is
+  obsolete), as Aspire's own migration notes describe. An AppHost still on Aspire 13
+  keeps using the 0.13.x package.
+
 ## 0.13.0 - 2026-11-17
 
 ### Added
