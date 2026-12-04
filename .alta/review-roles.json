@@ -1,0 +1,127 @@
+{
+  "base": "origin/main",
+  "roles": [
+    {
+      "name": "reviewer",
+      "agent": "umbral-reviewer",
+      "tier": "complex",
+      "always": true
+    },
+    {
+      "name": "designer",
+      "agent": "umbral-designer",
+      "tier": "complex",
+      "paths": [
+        "src/Umbral/Views/**",
+        "src/Umbral/Handlers/**",
+        "src/Umbral/Assets/**",
+        "site/src/**",
+        "site/public/**",
+        "demo/site/**",
+        "docs/images/**",
+        "design/**",
+        "DESIGN.md",
+        "PRODUCT.md"
+      ],
+      "exclude": [
+        "tests/**",
+        "**/*.test.ts",
+        "**/*.spec.ts"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "title": "Release notes in changelog.d are well formed",
+      "command": "bash .github/scripts/changelog.sh check",
+      "timeout": "00:02:00"
+    },
+    {
+      "title": "Links and anchors in the docs resolve",
+      "command": "python3 .github/scripts/check-links.py",
+      "timeout": "00:02:00"
+    },
+    {
+      "title": "Changelog script tests",
+      "command": "bash .github/scripts/changelog-test.sh",
+      "timeout": "00:05:00",
+      "when": [
+        ".github/scripts/**",
+        "changelog.d/**",
+        "CHANGELOG.md"
+      ]
+    },
+    {
+      "title": "Stylesheet is up to date (umbral.css matches the views)",
+      "command": "src/Umbral/Assets/build-css.sh --check",
+      "timeout": "00:05:00",
+      "when": [
+        "src/Umbral/Views/**",
+        "src/Umbral/Handlers/**",
+        "src/Umbral/Assets/**"
+      ]
+    },
+    {
+      "title": ".NET build (Release, warnings as errors) and the Aspire hosting package tests",
+      "command": "dotnet build -c Release && dotnet test -c Release --no-build --project tests/CosmicChimps.Aspire.Hosting.Umbral.Tests/CosmicChimps.Aspire.Hosting.Umbral.Tests.csproj",
+      "timeout": "00:15:00",
+      "group": "dotnet",
+      "when": [
+        "src/**",
+        "tests/**",
+        "Umbral.slnx",
+        "Directory.Build.props",
+        "global.json"
+      ]
+    },
+    {
+      "title": "Aspire AppHosts build (the sample and the demo)",
+      "command": "dotnet build samples/aspire -c Release -warnaserror && dotnet build demo/apphost -c Release -warnaserror",
+      "timeout": "00:10:00",
+      "group": "dotnet",
+      "when": [
+        "samples/aspire/**",
+        "samples/aspnetcore/**",
+        "src/CosmicChimps.Aspire.Hosting.Umbral/**",
+        "demo/**"
+      ]
+    },
+    {
+      "title": "Docs site builds (Node from site/.nvmrc)",
+      "command": "cd site && npm ci && npm run build",
+      "timeout": "00:10:00",
+      "when": [
+        "site/**",
+        "docs/**",
+        "README.md"
+      ]
+    },
+    {
+      "id": "full-suite",
+      "title": "Full Umbral.Tests suite (30 to 45 minutes; CI runs it on every pull request)",
+      "command": "dotnet build -c Release && dotnet test -c Release --no-build --filter-not-class \"Umbral.Tests.IdleMemoryTests\"",
+      "timeout": "01:00:00",
+      "group": "dotnet",
+      "manual": true
+    },
+    {
+      "id": "idle-memory",
+      "title": "Idle resident set ceilings (meaningful only on Linux; CI's memory job on x64 and arm64)",
+      "command": "dotnet build -c Release && dotnet test -c Release --no-build --project tests/Umbral.Tests/Umbral.Tests.fsproj --filter-class \"Umbral.Tests.IdleMemoryTests\"",
+      "timeout": "00:15:00",
+      "group": "dotnet",
+      "manual": true
+    },
+    {
+      "id": "samples-walk",
+      "title": "Samples sign-in walk against a real Umbral (Docker, Playwright)",
+      "command": "samples/test/run.sh aspnetcore",
+      "timeout": "00:30:00",
+      "manual": true
+    }
+  ],
+  "docs": {
+    "agent": "umbral-docs",
+    "model": "claude-code:fable"
+  }
+}

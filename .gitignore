@@ -32,3 +32,10 @@ __pycache__/
 # Impeccable: per-developer hook consent and cache
 .impeccable/config.local.json
 .impeccable/hook.cache.json
+.claude/memory/
+.claude/clockify.json
+.alta/*
+!.alta/review-roles.json
+!.alta/tags.yaml
+!.alta/reviews/
+!.alta/skills/

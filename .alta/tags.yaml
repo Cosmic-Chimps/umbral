@@ -1,0 +1,11 @@
+# The tags of the tasks of this project (.alta/tasks): a name, then what the tag is for, in a line.
+# These are the epics: every work item gets exactly one (see CLAUDE.md, "Work items (the lead)").
+tags:
+  connectors: "The ways in: the social, OpenID Connect, Fediverse, Bluesky, Apple, Microsoft and passkey connectors."
+  identity: "Users and who is recognised as whom: linking, email trust, sessions, tokens and their re-checks."
+  operator: "The admin area and the operator: the credential, operator passkeys, settings, declarations, the CLI commands."
+  look: "What people see: the sign-in pages, app branding, the Umbra look and the screen wording."
+  samples: "The sample apps, their harness, and the Aspire hosting package and AppHosts."
+  docs: "The documentation, the docs site and its screenshots."
+  demo: "The public demo: its AppHost, pages, deploy and nightly reset."
+  delivery: "CI, releases, images, dependencies and the idle-memory budget."

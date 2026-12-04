@@ -4,9 +4,14 @@ description: Capture converge start (currentStep=converge, status unchanged) int
   .spec-context.json for the Companion GUI
 compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
-  author: github-spec-kit
-  source: companion:commands/speckit.companion.before-converge.md
+  author: alfredoperez
+  source: extension:companion
+  version: 0.24.0
+user-invocable: true
+disable-model-invocation: false
 ---
+
+# Companion Before Converge Skill
 
 # Capture Converge Start
 
