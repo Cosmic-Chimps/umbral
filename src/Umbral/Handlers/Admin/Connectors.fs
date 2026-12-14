@@ -928,19 +928,23 @@ let private addForm
                   div() {
                       label(for' = "add-kind", class' = "um-label") { t.ConnectorAddKindLabel }
 
-                      select(id = "add-kind", name = "kind", class' = "um-input") {
-                          for kind in kinds do
-                              let entry =
-                                  option(value = kind.Value) {
-                                      match kind with
-                                      | Oidc -> t.ConnectorAddOidcOption
-                                      | kind -> kind.DisplayName
-                                  }
+                      div(class' = "um-select") {
+                          select(id = "add-kind", name = "kind", class' = "um-input um-select-field") {
+                              for kind in kinds do
+                                  let entry =
+                                      option(value = kind.Value) {
+                                          match kind with
+                                          | Oidc -> t.ConnectorAddOidcOption
+                                          | kind -> kind.DisplayName
+                                      }
 
-                              if kind.Value = state.Kind then
-                                  entry.attr("selected", "selected") |> ignore
+                                  if kind.Value = state.Kind then
+                                      entry.attr("selected", "selected") |> ignore
 
-                              entry
+                                  entry
+                          }
+
+                          Components.icon Theme.ExpandMore
                       }
                   }
 

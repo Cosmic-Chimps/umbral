@@ -398,7 +398,9 @@ one gold element on a surface is the one to use.
   `aria-invalid` and a red border.
 - **Focus:** border turns gold, no second ring. **Read-only:** text in muted
   bone. **File input:** the native "Choose file" button dressed as a small
-  secondary button (`.um-file`).
+  secondary button (`.um-file`). **Select:** a native `<select>` with the
+  input's look, `appearance: none`, a 20px `expand_more` chevron in muted bone
+  (bone on focus) inset like the text, 36px right padding (`.um-select`).
 - **Choice cards** (`.um-choice`): a radio inside a 12px card on the container
   step with a hairline; checked becomes a gold border, a 1px gold ring and a
   10% gold tint. **Check** (`.um-check`): an 18px square, 4px radius, 2px

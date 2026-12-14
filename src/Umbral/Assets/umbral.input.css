@@ -134,6 +134,18 @@
   .um-input:focus { @apply border-primary outline-none; }
   .um-input[aria-invalid="true"] { @apply border-error; }
   .um-input[readonly] { @apply text-on-surface-variant; }
+  /* A native <select> with the input's look: the select keeps .um-input and adds
+     .um-select-field; .um-select wraps it with the Umbra chevron (expand_more) as an
+     inline SVG, so the chevron takes the text colour in both themes and CanvasText
+     with forced colours. The 20px box sits 10px from the outer edge: the glyph's
+     own 5px of side bearing puts it 14px inside the border, like the text on the
+     left. pr-9 keeps the longest option 12px clear of it. */
+  .um-select { @apply relative block w-full; }
+  .um-select-field { @apply cursor-pointer pr-9; appearance: none; }
+  .um-select > .um-icon { @apply pointer-events-none absolute inset-y-0 right-2.5 my-auto h-5 w-5 text-on-surface-variant; }
+  .um-select:focus-within > .um-icon { @apply text-on-surface; }
+  .um-select:has(select:disabled) { @apply cursor-not-allowed opacity-50; }
+  .um-select:has(select:disabled) > .um-select-field { @apply cursor-not-allowed; }
   /* The multi-line sibling of .um-input, for a value pasted whole (a .p8 key): the
      same surface, border, radius and focus, but its height comes from its rows and
      the padding is vertical as well, because .um-input is fixed at 44px. */
@@ -193,7 +205,7 @@
   .um-icon { display: inline-block; flex: none; width: 1.25em; height: 1.25em; vertical-align: -0.25em; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .um-btn, .um-input, .um-textarea, .um-link, .um-footer-link, .um-choice, .um-check { transition: background-color 160ms ease, border-color 160ms ease, box-shadow 200ms ease, color 160ms ease, opacity 160ms ease; }
+  .um-btn, .um-input, .um-select > .um-icon, .um-textarea, .um-link, .um-footer-link, .um-choice, .um-check { transition: background-color 160ms ease, border-color 160ms ease, box-shadow 200ms ease, color 160ms ease, opacity 160ms ease; }
 }
 @supports selector(:has(*)) {
   .um-choice-radio:focus-visible { outline: none; }
